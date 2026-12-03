@@ -11,26 +11,42 @@ GitHub 계정 없이 **최신 정식 버전**을 설치할 수 있습니다. 명
 설치하거나 업데이트할 컴퓨터에서 Seizia를 종료하세요. `Win + R` → `powershell` → Enter를 누른 뒤 아래 한 줄 전체를 붙여넣으세요.
 
 ```powershell
-& ([scriptblock]::Create((New-Object Net.WebClient).DownloadString('https://raw.githubusercontent.com/froiibn/seizia-rust-downloads/main/install-seizia.ps1')))
+irm https://raw.githubusercontent.com/froiibn/seizia-rust-downloads/main/install-seizia.ps1 | iex
 ```
 
-설치 스크립트가 최신 정식 버전을 조회하고, 해당 버전의 실행 파일과 체크섬을 검증해 설치합니다. 설치 후 **새 터미널**에서 `seizia --version`으로 버전을 확인하고 `seizia`를 실행하세요. 모델 연결 설정과 대화 기록은 설치 파일과 별도 폴더에 유지됩니다. 특정 버전을 설치할 때만 위 명령 끝에 `-Version v1.1.0`처럼 추가하면 됩니다. `v0.1.0-test.1` 사용자는 최신 버전을 한 번 직접 설치해야 자동 업데이트를 사용할 수 있습니다.
-
-공개 설치 스크립트로 설치한 `v0.1.0-test.2`~`v0.1.0-test.4`도 정식 버전으로 자동 업데이트할 수 있습니다. Seizia를 다시 열어 업데이트 확인을 시작하세요. 오른쪽 아래에 녹색으로 **업데이트 준비 완료 · 재시작 시 적용**이 뜨면 종료 후 다시 실행합니다. 실행 중인 앱은 6시간마다 확인합니다. 정식 버전 설치 후에는 더 높은 정식 버전으로 업데이트하며 사전 릴리스는 선택하지 않습니다.
+설치 스크립트가 최신 정식 버전을 조회하고, 실행 파일과 체크섬을 검증해 설치합니다. 모델 연결 설정과 대화 기록은 별도 폴더에 유지됩니다.
 
 ## macOS와 Linux — 버전 입력 없이 최신 정식 버전 설치
 
 아래 명령에는 버전을 추가하지 않아도 됩니다. 최신 정식 버전을 자동으로 조회하며, macOS Apple Silicon·Intel과 Linux x64를 자동으로 구분합니다.
 
 ```sh
-installer="$(mktemp)"
-curl -q -fLsS 'https://raw.githubusercontent.com/froiibn/seizia-rust-downloads/main/install-seizia.sh' -o "$installer" &&
-  sh "$installer" &&
-  export PATH="$HOME/.local/bin:$PATH" &&
-  seizia --version
-rm -f "$installer"
+curl -fsSL https://raw.githubusercontent.com/froiibn/seizia-rust-downloads/main/install-seizia.sh | sh
 ```
 
-`seizia`를 실행하세요. 이후 터미널에서도 명령을 쓰려면 `~/.local/bin`이 셸의 `PATH`에 있어야 합니다.
+## 설치 후 실행
 
-기본 설치는 위 명령을 그대로 사용하세요. 실행할 때마다 최신 정식 버전을 선택하며 사전 릴리스는 자동 선택하지 않습니다. 실행 파일과 체크섬은 같은 릴리스에서 받습니다. 설치 스크립트의 버전 인수는 특정 과거 버전을 고정하려는 경우에만 사용하는 선택 기능입니다.
+Windows는 설치가 끝난 뒤 **새 터미널**을 열고 실행하세요.
+
+```powershell
+seizia
+```
+
+macOS·Linux는 아래 명령으로 바로 실행할 수 있습니다.
+
+```sh
+"$HOME/.local/bin/seizia"
+```
+
+현재 터미널에서 짧은 `seizia` 명령을 사용하려면 설치 경로를 PATH에 추가하세요. 이후 터미널에도 유지하려면 사용하는 셸의 시작 설정에 같은 PATH 설정을 넣습니다.
+
+```sh
+export PATH="$HOME/.local/bin:$PATH"
+seizia
+```
+
+버전 확인은 실행 명령 뒤에 `--version`을 붙이면 됩니다.
+
+## 자동 업데이트
+
+공개 설치 스크립트로 설치한 `v0.1.0-test.2`~`v0.1.0-test.4`도 정식 버전으로 자동 업데이트할 수 있습니다. Seizia를 다시 열어 업데이트 확인을 시작하세요. 오른쪽 아래에 녹색으로 **업데이트 준비 완료 · 재시작 시 적용**이 뜨면 종료 후 다시 실행합니다. 실행 중인 앱은 6시간마다 확인합니다. 정식 버전 설치 후에는 더 높은 정식 버전으로 업데이트하며 사전 릴리스는 선택하지 않습니다. `v0.1.0-test.1` 사용자는 위 명령으로 최신 버전을 한 번 직접 설치해야 자동 업데이트를 사용할 수 있습니다.
